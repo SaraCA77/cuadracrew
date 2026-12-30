@@ -2,7 +2,8 @@ export type Member={id:string;name:string};
 export type Allocation={memberId:string;minor:number};
 export type Expense={id:string;title:string;category:string;date:string;payerId:string;minor:number;shares:Allocation[]};
 export type Settlement={id:string;from:string;to:string;minor:number;date:string};
-export type Group={id:string;name:string;kind:string;currency:string;members:Member[];expenses:Expense[];settlements:Settlement[];revision:number;role?:string};
+export type Trip={destination:string;startDate?:string;endDate?:string;provider:string;accommodation:string;notes:string};
+export type Group={id:string;name:string;kind:string;currency:string;members:Member[];expenses:Expense[];settlements:Settlement[];revision:number;trip?:Trip;role?:string};
 export const currencies=["COP","USD","EUR","MXN","CLP","PEN","BRL"];
 export const scale=(currency:string)=>["COP","CLP"].includes(currency)?1:100;
 export function parseMoney(value:string,currency:string){const s=scale(currency);if(!/^\d{1,9}(\.\d{1,2})?$/.test(value.trim()))throw Error("Invalid amount");const n=Number(value)*s;if(!Number.isSafeInteger(Math.round(n))||Math.abs(n-Math.round(n))>0.00001||n<=0)throw Error("Invalid amount");return Math.round(n)}

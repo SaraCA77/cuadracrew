@@ -1,0 +1,1 @@
+{"framework":null,"buildCommand":"npm run db:migrate && npm run build","outputDirectory":"public","functions":{"api/index.js":{"includeFiles":"generated/**","maxDuration":30}},"rewrites":[{"source":"/api/:path*","destination":"/api/index?__cc_path=:path*"}]}

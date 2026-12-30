@@ -6,3 +6,9 @@ Arquitectura: monorepo React/Vite, NestJS/Prisma/Postgres. Infra prevista: Verce
 MVP: un grupo = una moneda; participantes elegibles por gasto; reparto igual/exacto/por pesos; cantidades enteras en unidades menores, suma de asignaciones = gasto. Balances: pagado menos parte de gastos, más abonos enviados menos recibidos. Las sugerencias cuadran el saldo neto sin mover dinero. No garantizan un óptimo global de número de transferencias. Es posible representar una pareja como un único alias.
 Backend: cuenta local scrypt y token JWT; acceso por propietario e invitación de código temporal con hash y expiración. Revisión de grupo para concurrencia. Validar acceso, revocación, eliminación, privacidad antes de habilitar usuarios reales. OAuth Google tiene endpoint, falta botón/cliente propio y consentimiento. Brevo pendiente; no usar una clave compartida por defecto.
 Antes de cada nuevo hito, verificar la rama main, probar npm test y npm run build, desplegar solo el ámbito acordado, verificar producción y actualizar README y este contexto. Nunca enviar secretos al repositorio o el chat.
+
+## 2026-12-30 — autenticación y viajes
+- Login por correo/contraseña y alta de usuarios vía API existente; Google usa autorización por código, PKCE, state, nonce y un intercambio de un solo uso.
+- Los grupos de viaje pueden almacenar destino, fechas, plataforma de alojamiento, nombre y notas, sin afectar los saldos hasta registrar un gasto.
+- Railway rechazó el aprovisionamiento por límite del plan; alternativa de despliegue de API serverless en Vercel, conservando NestJS y Neon.
+- Google requiere cliente OAuth independiente, variables del servidor GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI. Solo identidad básica (openid, email, profile).

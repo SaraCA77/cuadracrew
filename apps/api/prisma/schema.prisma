@@ -24,6 +24,7 @@ model Crew {
  name String
  currency String
  kind String
+ trip Json?
  members Json
  expenses Json
  settlements Json
@@ -42,4 +43,11 @@ model CrewAccess {
  createdAt DateTime @default(now())
  @@id([crewId,userId])
  @@index([userId])
+}
+
+model LoginGrant {
+ digest String @id
+ userId String
+ expiresAt DateTime
+ @@index([expiresAt])
 }

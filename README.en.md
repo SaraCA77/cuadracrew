@@ -6,6 +6,8 @@ Mi Engineering Lab · by [Sara Camacho](https://github.com/SaraCA77).
 
 A shared expense tracker for friends, couples, trips and households. Create groups, add members, split expenses equally, by exact amounts or weights, and record completed settlements. Balances use integer minor units and stay within a single group currency. Partial payments, corrections, search, pagination, responsive layouts and light/dark themes are supported. No bank connectivity or real payment execution.
 
-The first release is a temporary fictional demo in Spanish and English. The NestJS + Prisma backend includes local account authentication, group access, expiring invitation codes and revision checks; production integration and end-to-end verification, Google sign-in UI, password recovery and legal documents are pending.
+The beta includes a fictional demo and account sign-in. Google sign-in requires OAuth credentials. Password recovery, end-to-end verification, account deletion and legal documents are pending.
 
-React/Vite/TypeScript on Vercel; NestJS on Railway; PostgreSQL on Neon. Run npm ci, npm test, npm run build, npm run dev:web. See the Spanish README for configuration. Never commit secrets.
+React/Vite/TypeScript on Vercel; NestJS on Vercel Functions (Railway-compatible); PostgreSQL on Neon. Run npm ci, npm test, npm run build, npm run dev:web. See the Spanish README for configuration. Never commit secrets.
+
+Trip groups support destination, dates, accommodation provider, property name and notes. Accommodation payments are recorded separately as expenses. Google sign-in uses an independent OAuth client and basic identity scopes only.
