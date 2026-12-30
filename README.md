@@ -56,3 +56,6 @@ Los grupos de viaje admiten destino, fechas, alojamiento (Airbnb, Booking.com, h
 - Presupuesto, propuestas por categoría, comparación de precios aportados por participantes incluyendo traslados y costo por persona; proveedor detectado desde enlaces HTTPS, sin scraping, reservas ni verificación en vivo.
 - Lista de pendientes, fechas límite y recordatorios dentro de la app; no se envían emails ni notificaciones push.
 - [Términos y privacidad](https://cuadracrew.vercel.app/legal.html), aceptación versionada registrada en la API; identidad de autora en la interfaz y documentos legales.
+
+### Importación de propuestas y vistas previas
+Pega una URL para detectar plataforma, fechas, huéspedes y nombre sugerido desde rutas compatibles. No se consulta ni scrapea la página. Los anfitriones pueden proporcionar el código oficial de inserción de Airbnb: solo se acepta el identificador coincidente y la vista se carga bajo demanda en un iframe aislado. No se ejecuta el HTML pegado. El OCR local (Tesseract ES/EN, modelos alojados con la web) y el texto pegado sugieren datos revisables, sin guardar las capturas ni convertir monedas. Se admite una miniatura de foto autorizada (hasta 5 por grupo), no la imagen original; el usuario debe confirmar permiso. Open Graph genérico y APIs de precios/fotos requieren autorización y siguen pendientes.

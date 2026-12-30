@@ -14,3 +14,5 @@ Trip groups support destination, dates, accommodation provider, property name an
 
 ## Collaborative planning
 Trip lifecycle and financial status are computed separately. Shared budgets, categorized link proposals, user-entered prices including transport, per-person comparison, location notes, tasks and in-app reminders. No scraping, live price or safety verification, bookings, push or email reminders. [Terms and privacy (Spanish)](https://cuadracrew.vercel.app/legal.html); versioned consent is recorded by the API.
+
+Proposal import detects provider, dates, guests and URL-derived title suggestions. Local ES/EN OCR or pasted text suggests explicitly labeled totals in the group currency. Optional authorized cover thumbnails (up to five per group) and on-demand sandboxed official Airbnb embeds are supported. No scraping, live pricing or unapproved generic metadata fetching.

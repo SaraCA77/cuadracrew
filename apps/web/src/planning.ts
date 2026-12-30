@@ -1,6 +1,6 @@
 import type {Group} from "./ledger.ts";
 import {simplify} from "./ledger.ts";
-export type Proposal={id:string;kind:"Stay"|"Flight"|"Transport"|"Activity"|"Other";title:string;url:string;provider:string;location:string;cost:number;transportCost:number;people:number;distanceMinutes?:number;review:"unknown"|"verified"|"concerns";notes:string;author:string;selected:boolean;createdAt:string};
+export type Proposal={id:string;kind:"Stay"|"Flight"|"Transport"|"Activity"|"Other";title:string;url:string;provider:string;location:string;cost:number;transportCost:number;people:number;distanceMinutes?:number;review:"unknown"|"verified"|"concerns";notes:string;author:string;selected:boolean;createdAt:string;visitStart?:string;visitEnd?:string;embedId?:string;thumbnail?:string;rating?:number};
 export type Task={id:string;title:string;due?:string;done:boolean};
 export type Plan={budget?:number;paymentDue?:string;proposals:Proposal[];tasks:Task[]};
 export const emptyPlan=():Plan=>({proposals:[],tasks:[]});
@@ -18,7 +18,7 @@ export function linkDetails(input:string){
  const provider=domain("airbnb.com")||domain("airbnb.com.co")?"Airbnb":domain("booking.com")?"Booking.com":domain("google.com")?"Google":domain("skyscanner.com")||domain("skyscanner.com.co")?"Skyscanner":domain("avianca.com")?"Avianca":domain("latamairlines.com")?"LATAM":domain("expedia.com")?"Expedia":h;
  // Only retain recognizable public search parameters; remove tracking/secret query values.
  const clean=new URL(u.origin+u.pathname);
- for(const k of ["check_in","check_out","checkin","checkout","adults","children","group_adults","group_children","currency","selected_currency"]){const v=u.searchParams.get(k);if(v&&/^[a-zA-Z0-9-]{1,20}$/.test(v))clean.searchParams.set(k,v)}
+ for(const k of ["check_in","check_out","checkin","checkout","adults","children","guests","group_adults","group_children","currency","selected_currency"]){const v=u.searchParams.get(k);if(v&&/^[a-zA-Z0-9-]{1,20}$/.test(v))clean.searchParams.set(k,v)}
  return {provider,url:clean.href};
 }
 export const totalCost=(p:Proposal)=>p.cost+p.transportCost;
