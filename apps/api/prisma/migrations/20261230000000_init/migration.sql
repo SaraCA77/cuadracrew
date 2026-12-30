@@ -1,0 +1,10 @@
+CREATE TABLE "User" ("id" TEXT NOT NULL,"email" TEXT NOT NULL,"name" TEXT NOT NULL,"password" TEXT,"googleSub" TEXT,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,CONSTRAINT "User_pkey" PRIMARY KEY ("id"));
+CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+CREATE UNIQUE INDEX "User_googleSub_key" ON "User"("googleSub");
+CREATE TABLE "Crew" ("id" TEXT NOT NULL,"ownerId" TEXT NOT NULL,"name" TEXT NOT NULL,"currency" TEXT NOT NULL,"kind" TEXT NOT NULL,"members" JSONB NOT NULL,"expenses" JSONB NOT NULL,"settlements" JSONB NOT NULL,"revision" INTEGER NOT NULL DEFAULT 0,"inviteDigest" TEXT,"inviteExpires" TIMESTAMP(3),"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" TIMESTAMP(3) NOT NULL,CONSTRAINT "Crew_pkey" PRIMARY KEY ("id"));
+CREATE UNIQUE INDEX "Crew_inviteDigest_key" ON "Crew"("inviteDigest");
+CREATE TABLE "CrewAccess" ("crewId" TEXT NOT NULL,"userId" TEXT NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,CONSTRAINT "CrewAccess_pkey" PRIMARY KEY ("crewId","userId"));
+CREATE INDEX "CrewAccess_userId_idx" ON "CrewAccess"("userId");
+ALTER TABLE "Crew" ADD CONSTRAINT "Crew_ownerId_fkey" FOREIGN KEY ("ownerId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "CrewAccess" ADD CONSTRAINT "CrewAccess_crewId_fkey" FOREIGN KEY ("crewId") REFERENCES "Crew"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "CrewAccess" ADD CONSTRAINT "CrewAccess_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

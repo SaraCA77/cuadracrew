@@ -1,0 +1,45 @@
+generator client {
+ provider = "prisma-client-js"
+ output = "../generated"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+ directUrl = env("DIRECT_URL")
+}
+model User {
+ id String @id @default(uuid())
+ email String @unique
+ name String
+ password String?
+ googleSub String? @unique
+ createdAt DateTime @default(now())
+ groups Crew[] @relation("Owner")
+ access CrewAccess[]
+}
+model Crew {
+ id String @id
+ ownerId String
+ owner User @relation("Owner",fields:[ownerId],references:[id],onDelete:Cascade)
+ name String
+ currency String
+ kind String
+ members Json
+ expenses Json
+ settlements Json
+ revision Int @default(0)
+ inviteDigest String? @unique
+ inviteExpires DateTime?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ access CrewAccess[]
+}
+model CrewAccess {
+ crewId String
+ userId String
+ crew Crew @relation(fields:[crewId],references:[id],onDelete:Cascade)
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ createdAt DateTime @default(now())
+ @@id([crewId,userId])
+ @@index([userId])
+}

@@ -1,0 +1,8 @@
+# CuadraCrew — Contexto para continuidad
+
+Mi Engineering Lab de Sara Camacho. Repositorio SaraCA77/cuadracrew. Eslogan: Buenos amigos. Cuentas justas. Gestión de gastos compartidos, no ejecución de pagos.
+Identidad gráfica: #0F172A, #15805D, #10B981, #F8FAFC; el símbolo representa dividir, cuadrar y grupo. Icono vectorial adaptado a la referencia suministrada, no archivo maestro exacto.
+Arquitectura: monorepo React/Vite, NestJS/Prisma/Postgres. Infra prevista: Vercel, Railway, Neon; existe el proyecto Vercel cuadracrew y base de datos cuadracrew-db antes de esta entrega. No reutilizar credenciales o tablas de Recurivo. Español principal e inglés; temas claro/oscuro. Demo temporal independiente de autenticación.
+MVP: un grupo = una moneda; participantes elegibles por gasto; reparto igual/exacto/por pesos; cantidades enteras en unidades menores, suma de asignaciones = gasto. Balances: pagado menos parte de gastos, más abonos enviados menos recibidos. Las sugerencias cuadran el saldo neto sin mover dinero. No garantizan un óptimo global de número de transferencias. Es posible representar una pareja como un único alias.
+Backend: cuenta local scrypt y token JWT; acceso por propietario e invitación de código temporal con hash y expiración. Revisión de grupo para concurrencia. Validar acceso, revocación, eliminación, privacidad antes de habilitar usuarios reales. OAuth Google tiene endpoint, falta botón/cliente propio y consentimiento. Brevo pendiente; no usar una clave compartida por defecto.
+Antes de cada nuevo hito, verificar la rama main, probar npm test y npm run build, desplegar solo el ámbito acordado, verificar producción y actualizar README y este contexto. Nunca enviar secretos al repositorio o el chat.
