@@ -1,0 +1,8 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {groupStage,financialState,linkDetails,rankProposals,reminders} from "../src/planning.ts";
+const group={id:"g",name:"Viaje",kind:"Trip",currency:"COP",revision:0,members:[{id:"a",name:"A"},{id:"b",name:"B"}],expenses:[],settlements:[],trip:{startDate:"2027-01-10",endDate:"2027-01-15"}};
+test("trip status and financial status are independent",()=>{assert.equal(groupStage(group,"2026-12-30"),"planning");assert.equal(groupStage(group,"2027-01-10"),"active");assert.equal(groupStage(group,"2027-01-16"),"finished");assert.equal(financialState(group),"empty");const g={...group,expenses:[{payerId:"a",minor:100,shares:[{memberId:"a",minor:50},{memberId:"b",minor:50}]}]};assert.equal(financialState(g),"pending");assert.equal(financialState({...g,settlements:[{from:"b",to:"a",minor:50}]}),"settled")});
+test("link sanitization",()=>{assert.equal(linkDetails("https://www.airbnb.com/rooms/123?check_in=2027-01-10&token=secret").url,"https://www.airbnb.com/rooms/123?check_in=2027-01-10");assert.throws(()=>linkDetails("http://localhost/a"));assert.notEqual(linkDetails("https://airbnb.com.example.org/a").provider,"Airbnb")});
+test("comparison uses cost plus transport per person",()=>{const rows=rankProposals([{title:"A",people:2,cost:100,transportCost:100},{title:"B",people:2,cost:150,transportCost:0}]);assert.equal(rows[0].title,"B")});
+test("reminders include upcoming trip and overdue task",()=>{const r=reminders({...group,plan:{proposals:[],tasks:[{title:"Reservar",due:"2026-12-29",done:false}]}}, "2026-12-30");assert.deepEqual(r.map(x=>[x.type,x.days]),[["trip",11],["task",-1]])});

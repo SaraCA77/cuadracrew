@@ -1,0 +1,2 @@
+ALTER TABLE "User" ADD COLUMN "legalVersion" TEXT, ADD COLUMN "legalAcceptedAt" TIMESTAMP(3);
+ALTER TABLE "Crew" ADD COLUMN "plan" JSONB;

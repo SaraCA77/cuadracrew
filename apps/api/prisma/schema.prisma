@@ -13,6 +13,8 @@ model User {
  name String
  password String?
  googleSub String? @unique
+ legalVersion String?
+ legalAcceptedAt DateTime?
  createdAt DateTime @default(now())
  groups Crew[] @relation("Owner")
  access CrewAccess[]
@@ -25,6 +27,7 @@ model Crew {
  currency String
  kind String
  trip Json?
+ plan Json?
  members Json
  expenses Json
  settlements Json
