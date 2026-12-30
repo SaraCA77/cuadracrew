@@ -8,10 +8,10 @@ Backend: cuenta local scrypt y token JWT; acceso por propietario e invitación d
 Antes de cada nuevo hito, verificar la rama main, probar npm test y npm run build, desplegar solo el ámbito acordado, verificar producción y actualizar README y este contexto. Nunca enviar secretos al repositorio o el chat.
 
 ## 2026-12-30 — autenticación y viajes
-- Login por correo/contraseña y alta de usuarios vía API existente; Google usa autorización por código, PKCE, state, nonce y un intercambio de un solo uso.
+- Login por correo/contraseña y alta de usuarios vía API existente; Google Identity Services usa ID token validado, nonce en popup, CSRF en redirección Safari y un intercambio de un solo uso.
 - Los grupos de viaje pueden almacenar destino, fechas, plataforma de alojamiento, nombre y notas, sin afectar los saldos hasta registrar un gasto.
 - Railway rechazó el aprovisionamiento por límite del plan; alternativa de despliegue de API serverless en Vercel, conservando NestJS y Neon.
-- Google requiere cliente OAuth independiente, variables del servidor GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI. Solo identidad básica (openid, email, profile).
+- Google requiere cliente OAuth independiente, variable del servidor GOOGLE_CLIENT_ID y URI autorizada del frontend /api/auth/google/callback. Solo identidad básica (openid, email, profile).
 
 ## 2026-12-30 — planificación y privacidad
 Plan JSON opcional por grupo; almacena presupuesto, opciones, fecha límite y checklist. No cambiar saldos al seleccionar opciones. Reminders calculados en cliente según fecha local, tareas y transferencias netas. Comparación por costo aportado por persona, sin scraping ni proveedor de datos externos. Los integrantes con acceso comparten edición con control de revisión. LegalVersion/LegalAcceptedAt en User y guard para grupos; los usuarios anteriores aceptan el documento antes de continuar. Contactos legales de beta autorizados por Sara, dirección postal pendiente para lanzamiento. Gmail no se solicita. Pendientes: votos, asignación de tareas, notificaciones opt-in, fuentes de precios autorizadas, eliminación de cuenta y revisión legal.
