@@ -18,3 +18,5 @@ Plan JSON opcional por grupo; almacena presupuesto, opciones, fecha límite y ch
 
 ## 2026-12-30 — vista previa e importación de propuestas
 URL-derived metadata only, no network lookup or scraping. Local Tesseract ES/EN OCR uses build-time language assets and lazy loading. Only explicit group-currency totals are suggested, not nightly rates. Optional authorized JPEG thumbnail capped at 9,000 characters and five per group; no original image/OCR screenshot persists. Matching Airbnb host-issued embed ID is stored, arbitrary HTML is never executed; third-party view loads only on explicit action in a sandbox frame. Live prices, generic Open Graph and authorized travel APIs remain pending.
+
+- Fix: accept matching Airbnb .com.co embed codes, preserve full string IDs, parse visible listing details and use the original public search parameters in the official preview. Proposals support nullable costs and editing; pending costs are excluded from estimates and rankings. No live price extraction.

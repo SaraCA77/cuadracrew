@@ -14,11 +14,33 @@ export function proposalLink(link:string){
  const kind:Proposal["kind"]|undefined=source.provider==="Airbnb"||source.provider==="Booking.com"?"Stay":["LATAM","Avianca","Skyscanner"].includes(source.provider)||source.provider==="Google"&&u.pathname.includes("/flights")?"Flight":undefined;
  return {...source,start,end,people,currency:currency.length===3?currency:undefined,listingId,title,kind};
 }
-export function officialEmbedId(html:string,link:string){
- const id=proposalLink(link).listingId;
- if(!id||html.length>12000||!/<(?:div)\b[^>]*class\s*=\s*["'][^"']*\bairbnb-embed-frame\b[^"']*["']/i.test(html)||!html.includes("https://www.airbnb.com/embeddable/airbnb_jssdk"))return undefined;
- const extracted=html.match(/\bdata-id\s*=\s*["'](\d{1,22})["']/i)?.[1];
- return extracted===id?id:undefined;
+// Parse only recognized attributes and visible text; never inject or execute pasted HTML.
+const airbnbHost=(u:URL)=>u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&/^(?:www\.)?airbnb\.com(?:\.co)?$/.test(u.hostname);
+const entities=(s:string)=>s.replace(/&(?:amp|quot|apos|lt|gt|nbsp|#39|#160);/gi,m=>(({"&amp;":"&","&quot;":'"',"&apos;":"'","&lt;":"<","&gt;":">","&nbsp;":" ","&#39;":"'","&#160;":" "} as Record<string,string>)[m.toLowerCase()]||m));
+const attr=(tag:string,key:string)=>entities(tag.match(new RegExp('(?:^|\\s)'+key+'\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27)','i'))?.slice(1).find(x=>x!==undefined)||"");
+export function parseOfficialEmbed(html:string,link:string,currency=""){
+ let id:string|undefined;try{const u=new URL(link);if(!airbnbHost(u))return;id=proposalLink(link).listingId}catch{return}
+ if(!id||html.length>12000)return;
+ const frame=[...html.matchAll(/<div\b[^>]*>/gi)].map(m=>m[0]).find(tag=>attr(tag,"class").split(/\s+/).includes("airbnb-embed-frame"));
+ if(!frame||attr(frame,"data-id")!==id)return;
+ const sdk=[...html.matchAll(/<script\b[^>]*>/gi)].some(m=>{try{const u=new URL(attr(m[0],"src"));return airbnbHost(u)&&u.pathname==="/embeddable/airbnb_jssdk"}catch{return false}});
+ if(!sdk)return;
+ const descriptions:string[]=[];
+ for(const a of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){
+  try{const u=new URL(attr(a[1],"href"));if(!airbnbHost(u))continue;const listing=u.pathname.match(/^\/rooms\/(\d{1,22})\/?$/)?.[1];if(!listing)continue;if(listing!==id)return;const d=entities(a[2].replace(/<[^>]*>/g," ")).replace(/\s+/g," ").trim();if(d)descriptions.push(d)}catch{}
+ }
+ const description=descriptions.find(d=>d.includes("·"))||"";
+ const parts=description.split("·").map(x=>x.trim()).filter(Boolean);
+ const parsed=parseProposalText(descriptions.join("\n"),currency);
+ const location=parts.length>=2&&!/^[★⭐\d]/.test(parts[1])?parts[1].slice(0,120):undefined;
+ const title=location?[parts[0],location].join(" · ").slice(0,100):undefined;
+ const details=parts.slice(location?2:1).filter(x=>!/^[★⭐]/.test(x)).join(" · ").slice(0,500)||undefined;
+ return {id,title,location,details,rating:parsed.rating,cost:parsed.cost};
+}
+export function officialEmbedId(html:string,link:string){return parseOfficialEmbed(html,link)?.id}
+export function officialPreviewLink(id:string,link?:string){
+ try{if(link){const u=new URL(link);if(airbnbHost(u)&&proposalLink(link).listingId===id)return {url:proposalLink(link).url,origin:u.origin}}}catch{}
+ return {url:"https://www.airbnb.com/rooms/"+id,origin:"https://www.airbnb.com"};
 }
 const currencies=["COP","USD","EUR","MXN","CLP","PEN","BRL"];
 function moneyText(raw:string,currency:string){

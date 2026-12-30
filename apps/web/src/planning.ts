@@ -1,6 +1,6 @@
 import type {Group} from "./ledger.ts";
 import {simplify} from "./ledger.ts";
-export type Proposal={id:string;kind:"Stay"|"Flight"|"Transport"|"Activity"|"Other";title:string;url:string;provider:string;location:string;cost:number;transportCost:number;people:number;distanceMinutes?:number;review:"unknown"|"verified"|"concerns";notes:string;author:string;selected:boolean;createdAt:string;visitStart?:string;visitEnd?:string;embedId?:string;thumbnail?:string;rating?:number};
+export type Proposal={id:string;kind:"Stay"|"Flight"|"Transport"|"Activity"|"Other";title:string;url:string;provider:string;location:string;cost:number|null;transportCost:number;people:number;distanceMinutes?:number;review:"unknown"|"verified"|"concerns";notes:string;author:string;selected:boolean;createdAt:string;visitStart?:string;visitEnd?:string;embedId?:string;thumbnail?:string;rating?:number};
 export type Task={id:string;title:string;due?:string;done:boolean};
 export type Plan={budget?:number;paymentDue?:string;proposals:Proposal[];tasks:Task[]};
 export const emptyPlan=():Plan=>({proposals:[],tasks:[]});
@@ -21,6 +21,6 @@ export function linkDetails(input:string){
  for(const k of ["check_in","check_out","checkin","checkout","adults","children","guests","group_adults","group_children","currency","selected_currency"]){const v=u.searchParams.get(k);if(v&&/^[a-zA-Z0-9-]{1,20}$/.test(v))clean.searchParams.set(k,v)}
  return {provider,url:clean.href};
 }
-export const totalCost=(p:Proposal)=>p.cost+p.transportCost;
-export function rankProposals(items:Proposal[]){return [...items].sort((a,b)=>totalCost(a)/a.people-totalCost(b)/b.people||(a.distanceMinutes??Infinity)-(b.distanceMinutes??Infinity)||a.title.localeCompare(b.title))}
+export const totalCost=(p:Proposal)=>p.cost===null?null:p.cost+p.transportCost;
+export function rankProposals(items:Proposal[]){return [...items].sort((a,b)=>(a.cost===null?Infinity:(a.cost+a.transportCost)/a.people)-(b.cost===null?Infinity:(b.cost+b.transportCost)/b.people)||(a.distanceMinutes??Infinity)-(b.distanceMinutes??Infinity)||a.title.localeCompare(b.title))}
 export function reminders(g:Group,today:string){const items:{type:"trip"|"payment"|"task";title:string;days?:number;count?:number}[]=[];if(g.trip?.startDate){const days=dayDifference(today,g.trip.startDate);if(days>=0&&days<=30)items.push({type:"trip",title:g.name,days})}const transfers=simplify(g);if(transfers.length)items.push({type:"payment",title:g.name,count:transfers.length,days:g.plan?.paymentDue?dayDifference(today,g.plan.paymentDue):undefined});for(const task of g.plan?.tasks||[])if(!task.done&&task.due&&dayDifference(today,task.due)<=7)items.push({type:"task",title:task.title,days:dayDifference(today,task.due)});return items;}
