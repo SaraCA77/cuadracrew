@@ -1,6 +1,6 @@
 import "dotenv/config";import "reflect-metadata";
 import {Body,Controller,Get,Post,Put,Param,Req,Res,Query,Injectable,CanActivate,ExecutionContext,UnauthorizedException,BadRequestException,ConflictException,NotFoundException,ForbiddenException,Module,UseGuards,OnModuleDestroy} from "@nestjs/common";
-import {NestFactory} from "@nestjs/core";import {APP_GUARD} from "@nestjs/core";import {JwtModule,JwtService} from "@nestjs/jwt";import {ThrottlerGuard,ThrottlerModule,Throttle} from "@nestjs/throttler";import helmet from "helmet";import {z} from "zod";import {randomBytes,createHash,scrypt,timingSafeEqual} from "node:crypto";import {promisify} from "node:util";import {PrismaClient,type Crew} from "../generated";import {OAuth2Client,CodeChallengeMethod} from "google-auth-library";import type {Request,Response} from "express";
+import {NestFactory} from "@nestjs/core";import {APP_GUARD} from "@nestjs/core";import {JwtModule,JwtService} from "@nestjs/jwt";import {ThrottlerGuard,ThrottlerModule,Throttle} from "@nestjs/throttler";import helmet from "helmet";import {z} from "zod";import {randomBytes,createHash,scrypt,timingSafeEqual} from "node:crypto";import {promisify} from "node:util";import {PrismaClient,type Crew} from "../generated";import {OAuth2Client} from "google-auth-library";import type {Request,Response} from "express";
 const secret=process.env.JWT_SECRET;if(!secret||secret.length<32)throw Error("JWT_SECRET must be configured");
 const derive=promisify(scrypt);async function hash(p:string){const salt=randomBytes(16).toString("hex");return salt+":"+((await derive(p,salt,64)) as Buffer).toString("hex")}async function verify(p:string,h:string){const [salt,v]=h.split(":");const actual=(await derive(p,salt,64))as Buffer;const expected=Buffer.from(v,"hex");return expected.length===actual.length&&timingSafeEqual(actual,expected)}
 const email=z.string().email().max(254).transform(v=>v.toLowerCase());const pass=z.string().min(10).max(128);const uid=z.string().uuid();const cents=z.number().int().min(1).max(99999999999);const day=z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(s=>{const d=new Date(s+"T00:00:00Z");return Number.isFinite(d.valueOf())&&d.toISOString().slice(0,10)===s});
@@ -15,11 +15,42 @@ type AuthReq={headers:Record<string,string|undefined>;userId:string};
 @Controller("auth") class Auth{constructor(private db:DB,private jwt:JwtService){}private token(id:string){return {token:this.jwt.sign({sub:id})}}
  @Throttle({default:{limit:8,ttl:60000}}) @Post("register") async register(@Body() raw:unknown){const d=parse(z.object({name:z.string().trim().min(1).max(80),email,password:pass}),raw);try{const u=await this.db.user.create({data:{name:d.name,email:d.email,password:await hash(d.password)}});return this.token(u.id)}catch(e){if((e as {code?:string}).code==="P2002")throw new ConflictException("Account already exists");throw e}}
  @Throttle({default:{limit:10,ttl:60000}}) @Post("login") async login(@Body() raw:unknown){const d=parse(z.object({email,password:z.string().min(1).max(128)}),raw);const u=await this.db.user.findUnique({where:{email:d.email}});if(!u?.password||!await verify(d.password,u.password))throw new UnauthorizedException("Invalid credentials");return this.token(u.id)}
- @Get("options") options(){return {google:Boolean(process.env.GOOGLE_CLIENT_ID&&process.env.GOOGLE_CLIENT_SECRET&&process.env.GOOGLE_REDIRECT_URI)}}
- private client(){if(!this.options().google)throw new ForbiddenException("Google not configured");return new OAuth2Client(process.env.GOOGLE_CLIENT_ID,process.env.GOOGLE_CLIENT_SECRET,process.env.GOOGLE_REDIRECT_URI)}
+ @Get("options") options(){const clientId=process.env.GOOGLE_CLIENT_ID;return {google:Boolean(clientId),clientId:clientId||null}}
+ private client(){if(!process.env.GOOGLE_CLIENT_ID)throw new ForbiddenException("Google not configured");return new OAuth2Client(process.env.GOOGLE_CLIENT_ID)}
  private web(){return (process.env.WEB_ORIGIN||"http://localhost:5173").split(",")[0]}
- @Throttle({default:{limit:15,ttl:60000}}) @Get("google/start") async googleStart(@Res() res:Response){const client=this.client(),{codeVerifier,codeChallenge}=await client.generateCodeVerifierAsync(),state=randomBytes(24).toString("hex"),nonce=randomBytes(24).toString("hex");const cookie=this.jwt.sign({state,nonce,codeVerifier},{expiresIn:"10m",audience:"cuadracrew-oauth"});res.cookie("cc_oauth",cookie,{httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"lax",maxAge:600000,path:"/api/auth/google/callback"});res.redirect(client.generateAuthUrl({scope:["openid","email","profile"],state,nonce,code_challenge:codeChallenge,code_challenge_method:CodeChallengeMethod.S256,prompt:"select_account"}))}
- @Get("google/callback") async googleCallback(@Req() req:Request,@Res() res:Response,@Query("code") code:string,@Query("state") state:string){const cookie=req.headers.cookie?.split(";").map(s=>s.trim()).find(s=>s.startsWith("cc_oauth="))?.slice(9);res.clearCookie("cc_oauth",{path:"/api/auth/google/callback",httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"lax"});try{if(!cookie||!state||!code)throw Error();const c=await this.jwt.verifyAsync<{state:string;nonce:string;codeVerifier:string}>(cookie,{audience:"cuadracrew-oauth",issuer:"cuadracrew",algorithms:["HS256"]});if(c.state!==state)throw Error();const client=this.client(),{tokens}=await client.getToken({code,codeVerifier:c.codeVerifier});if(!tokens.id_token)throw Error();const p=(await client.verifyIdToken({idToken:tokens.id_token,audience:process.env.GOOGLE_CLIENT_ID})).getPayload();if(!p?.email_verified||!p.email||!p.sub||(p as unknown as {nonce?:string}).nonce!==c.nonce)throw Error();let u=await this.db.user.findUnique({where:{googleSub:p.sub}});if(!u){if(await this.db.user.findUnique({where:{email:p.email.toLowerCase()}}))return res.redirect(this.web()+"/#google_error=existing");u=await this.db.user.create({data:{name:p.name?.slice(0,80)||"Google user",email:p.email.toLowerCase(),googleSub:p.sub}})}const grant=randomBytes(32).toString("hex");await this.db.loginGrant.deleteMany({where:{expiresAt:{lt:new Date()}}});await this.db.loginGrant.create({data:{digest:digest(grant),userId:u.id,expiresAt:new Date(Date.now()+60000)}});return res.redirect(this.web()+"/#google_grant="+grant)}catch{return res.redirect(this.web()+"/#google_error=failed")}}
+ private async googleUser(credential:string,nonce?:string){
+  const p=await this.client().verifyIdToken({idToken:credential,audience:process.env.GOOGLE_CLIENT_ID}).then(t=>t.getPayload()).catch(()=>{throw new UnauthorizedException("Invalid Google credential")});
+  if(!p?.email_verified||!p.email||!p.sub||(nonce&&(p as unknown as {nonce?:string}).nonce!==nonce))throw new UnauthorizedException("Invalid Google credential");
+  const existing=await this.db.user.findUnique({where:{googleSub:p.sub}});if(existing)return existing;
+  // Never silently link a password account or another Google identity by email.
+  if(await this.db.user.findUnique({where:{email:p.email.toLowerCase()}}))throw new ConflictException("Account already exists");
+  try{return await this.db.user.create({data:{name:p.name?.slice(0,80)||"Google user",email:email.parse(p.email),googleSub:p.sub}})}
+  catch(e){if((e as {code?:string}).code==="P2002"){const u=await this.db.user.findUnique({where:{googleSub:p.sub}});if(u)return u;throw new ConflictException("Account already exists")}throw e}
+ }
+ private cookie(req:Request,name:string){return req.headers.cookie?.split(";").map(s=>s.trim()).find(s=>s.startsWith(name+"="))?.slice(name.length+1)||""}
+ private same(a:string,b:string){const x=Buffer.from(a),y=Buffer.from(b);return x.length>0&&x.length===y.length&&timingSafeEqual(x,y)}
+ private popupCookie(){return {httpOnly:true,secure:this.web().startsWith("https:"),sameSite:"strict" as const,path:"/api/auth/google"}}
+ @Throttle({default:{limit:30,ttl:60000}}) @Post("google/intent") intent(@Req() req:Request,@Res({passthrough:true}) res:Response){
+  if(req.headers.origin!==this.web())throw new ForbiddenException();this.client();
+  const nonce=randomBytes(24).toString("hex");
+  res.cookie("cc_google_intent",this.jwt.sign({nonce},{expiresIn:"10m",audience:"cuadracrew-google-popup"}),{...this.popupCookie(),maxAge:600000});return {nonce}
+ }
+ @Throttle({default:{limit:15,ttl:60000}}) @Post("google/popup") async googlePopup(@Req() req:Request,@Res({passthrough:true}) res:Response,@Body() raw:unknown){
+  if(req.headers.origin!==this.web())throw new ForbiddenException();
+  const {credential}=parse(z.object({credential:z.string().min(1).max(12000)}),raw);
+  const cookie=this.cookie(req,"cc_google_intent");res.clearCookie("cc_google_intent",this.popupCookie());
+  let nonce:string;try{const p=await this.jwt.verifyAsync<{nonce:string}>(cookie,{issuer:"cuadracrew",audience:"cuadracrew-google-popup",algorithms:["HS256"]});if(!p.nonce)throw Error();nonce=p.nonce}catch{throw new UnauthorizedException("Google session expired")}
+  const u=await this.googleUser(credential,nonce);return this.token(u.id)
+ }
+ @Throttle({default:{limit:15,ttl:60000}}) @Post("google/callback") async googleCallback(@Req() req:Request,@Res() res:Response,@Body() raw:unknown){
+  try{
+   const {credential,g_csrf_token}=parse(z.object({credential:z.string().min(1).max(12000),g_csrf_token:z.string().min(1).max(1024)}),raw);
+   if(!this.same(this.cookie(req,"g_csrf_token"),g_csrf_token))throw new UnauthorizedException();
+   const u=await this.googleUser(credential);
+   const grant=randomBytes(32).toString("hex");await this.db.loginGrant.deleteMany({where:{expiresAt:{lt:new Date()}}});await this.db.loginGrant.create({data:{digest:digest(grant),userId:u.id,expiresAt:new Date(Date.now()+60000)}});
+   return res.redirect(303,this.web()+"/#google_grant="+grant)
+  }catch(e){return res.redirect(303,this.web()+"/#google_error="+(e instanceof ConflictException?"existing":"failed"))}
+ }
  @Throttle({default:{limit:15,ttl:60000}}) @Post("google/exchange") async exchange(@Body() raw:unknown){const {grant}=parse(z.object({grant:z.string().regex(/^[a-f0-9]{64}$/)}),raw);const key=digest(grant);const g=await this.db.loginGrant.findUnique({where:{digest:key}});if(!g||g.expiresAt<=new Date())throw new UnauthorizedException();const used=await this.db.loginGrant.deleteMany({where:{digest:key,expiresAt:{gt:new Date()}}});if(used.count!==1)throw new UnauthorizedException();return this.token(g.userId)}
  @UseGuards(Guard) @Get("me") async me(@Req() r:AuthReq){const u=await this.db.user.findUnique({where:{id:r.userId},select:{id:true,name:true,email:true}});if(!u)throw new UnauthorizedException();return u}
 }

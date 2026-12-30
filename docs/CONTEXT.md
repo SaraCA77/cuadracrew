@@ -8,7 +8,7 @@ Backend: cuenta local scrypt y token JWT; acceso por propietario e invitación d
 Antes de cada nuevo hito, verificar la rama main, probar npm test y npm run build, desplegar solo el ámbito acordado, verificar producción y actualizar README y este contexto. Nunca enviar secretos al repositorio o el chat.
 
 ## 2026-12-30 — autenticación y viajes
-- Login por correo/contraseña y alta de usuarios vía API existente; Google usa autorización por código, PKCE, state, nonce y un intercambio de un solo uso.
+- Login por correo/contraseña y alta de usuarios vía API existente; Google usa GIS: popup con nonce o redirección en Safari/iOS con validación CSRF y un intercambio de un solo uso.
 - Los grupos de viaje pueden almacenar destino, fechas, plataforma de alojamiento, nombre y notas, sin afectar los saldos hasta registrar un gasto.
 - Railway rechazó el aprovisionamiento por límite del plan; alternativa de despliegue de API serverless en Vercel, conservando NestJS y Neon.
-- Google requiere cliente OAuth independiente, variables del servidor GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI. Solo identidad básica (openid, email, profile).
+- Google requiere cliente OAuth independiente, variable del servidor GOOGLE_CLIENT_ID (sin Client Secret). Solo identidad básica (openid, email, profile).

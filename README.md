@@ -25,7 +25,7 @@ CuadraCrew ayuda a cuadrar gastos de viajes, amigos, parejas y hogares: quién p
 - Edición y eliminación de gastos; búsqueda y paginación; resumen para compartir.
 - Demo sin cuenta con datos ficticios y cambios temporales; ES/EN, claro/oscuro y responsive.
 
-**Estado:** beta con demo y registro/login implementados. Google OAuth depende de las credenciales del cliente; recuperación por Brevo, verificación integral, eliminación de cuenta y documentos legales están pendientes. No ingresar datos reales en la demo.
+**Estado:** beta con demo y registro/login implementados. Google Identity Services usa el Client ID público; recuperación por Brevo, verificación integral, eliminación de cuenta y documentos legales están pendientes. No ingresar datos reales en la demo.
 
 ## Arquitectura
 
@@ -44,9 +44,9 @@ La demo no necesita API. Para probar el backend, configurar variables en apps/ap
 
 ## Seguridad
 
-No incluir secretos en GitHub. Variables del backend: DATABASE_URL, DIRECT_URL, JWT_SECRET, WEB_ORIGIN, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET y GOOGLE_REDIRECT_URI (los tres últimos para Google). VITE_API_URL es pública. Los montos se almacenan en unidades menores y no se convierten entre monedas. No publicar la beta con cuentas reales hasta verificar privacidad, control de acceso, revocación de acceso e invitaciones y eliminación de cuenta. Google se habilita en la interfaz solo después de configurar las tres variables OAuth.
+No incluir secretos en GitHub. Variables del backend: DATABASE_URL, DIRECT_URL, JWT_SECRET, WEB_ORIGIN, GOOGLE_CLIENT_ID (para Google). VITE_API_URL es pública. Los montos se almacenan en unidades menores y no se convierten entre monedas. No publicar la beta con cuentas reales hasta verificar privacidad, control de acceso, revocación de acceso e invitaciones y eliminación de cuenta. Google se habilita en la interfaz solo después de configurar el Client ID.
 
 [Contexto del proyecto](docs/CONTEXT.md) · [Roadmap](docs/ROADMAP.md)
 
 ### Viajes y acceso
-Los grupos de viaje admiten destino, fechas, alojamiento (Airbnb, Booking.com, hotel, hostal u otros) y notas editables. El costo se registra como un gasto independiente para evitar duplicar cobros. El acceso Google usa OAuth por redirección y no solicita lectura de Gmail. Configurar el cliente OAuth independiente y variables de servidor antes de activar el botón.
+Los grupos de viaje admiten destino, fechas, alojamiento (Airbnb, Booking.com, hotel, hostal u otros) y notas editables. El costo se registra como un gasto independiente para evitar duplicar cobros. El acceso Google usa Google Identity Services: ventana emergente con nonce de sesión o redirección en Safari/iOS; la API verifica el ID token, sin Client Secret ni permiso de lectura de Gmail. En Google Cloud autorizar el origen https://cuadracrew.vercel.app y la URI https://cuadracrew.vercel.app/api/auth/google/callback.

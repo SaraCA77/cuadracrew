@@ -1,1 +1,5 @@
-{"framework":"vite","outputDirectory":"dist"}
+{
+ "framework":"vite","outputDirectory":"dist",
+ "headers":[{"source":"/(.*)","headers":[{"key":"Cross-Origin-Opener-Policy","value":"same-origin-allow-popups"}]}],
+ "rewrites":[{"source":"/api/auth/google/:path*","destination":"https://cuadracrew-api.vercel.app/api/auth/google/:path*"}]
+}
