@@ -1,8 +1,9 @@
 import type {Group} from "./ledger.ts";
+import {nextInstallment,type Obligation} from "./obligations.ts";
 import {simplify} from "./ledger.ts";
 export type Proposal={id:string;kind:"Stay"|"Flight"|"Transport"|"Activity"|"Other";title:string;url:string;provider:string;location:string;cost:number|null;transportCost:number;people:number;distanceMinutes?:number;review:"unknown"|"verified"|"concerns";notes:string;author:string;selected:boolean;createdAt:string;visitStart?:string;visitEnd?:string;embedId?:string;thumbnail?:string;rating?:number};
 export type Task={id:string;title:string;due?:string;done:boolean};
-export type Plan={budget?:number;paymentDue?:string;proposals:Proposal[];tasks:Task[]};
+export type Plan={budget?:number;paymentDue?:string;proposals:Proposal[];tasks:Task[];obligations?:Obligation[]};
 export const emptyPlan=():Plan=>({proposals:[],tasks:[]});
 export const groupStage=(g:Group,today:string)=>{
  if(g.closedAt)return "closed";
@@ -25,4 +26,4 @@ export function linkDetails(input:string){
 }
 export const totalCost=(p:Proposal)=>p.cost===null?null:p.cost+p.transportCost;
 export function rankProposals(items:Proposal[]){return [...items].sort((a,b)=>(a.cost===null?Infinity:(a.cost+a.transportCost)/a.people)-(b.cost===null?Infinity:(b.cost+b.transportCost)/b.people)||(a.distanceMinutes??Infinity)-(b.distanceMinutes??Infinity)||a.title.localeCompare(b.title))}
-export function reminders(g:Group,today:string){const items:{type:"trip"|"payment"|"task";title:string;days?:number;count?:number}[]=[];if(!g.closedAt&&g.trip?.mode!=="quick"&&g.trip?.startDate){const days=dayDifference(today,g.trip.startDate);if(days>=0&&days<=30)items.push({type:"trip",title:g.name,days})}const transfers=simplify(g);if(transfers.length)items.push({type:"payment",title:g.name,count:transfers.length,days:g.plan?.paymentDue?dayDifference(today,g.plan.paymentDue):undefined});for(const task of g.closedAt||g.trip?.mode==="quick"?[]:g.plan?.tasks||[])if(!task.done&&task.due&&dayDifference(today,task.due)<=7)items.push({type:"task",title:task.title,days:dayDifference(today,task.due)});return items;}
+export function reminders(g:Group,today:string){const items:{type:"trip"|"payment"|"task"|"scheduled";title:string;days?:number;count?:number}[]=[];if(!g.closedAt&&g.trip?.mode!=="quick"&&g.trip?.startDate){const days=dayDifference(today,g.trip.startDate);if(days>=0&&days<=30)items.push({type:"trip",title:g.name,days})}const transfers=simplify(g);if(transfers.length)items.push({type:"payment",title:g.name,count:transfers.length,days:g.plan?.paymentDue?dayDifference(today,g.plan.paymentDue):undefined});for(const task of g.closedAt||g.trip?.mode==="quick"?[]:g.plan?.tasks||[])if(!task.done&&task.due&&dayDifference(today,task.due)<=7)items.push({type:"task",title:task.title,days:dayDifference(today,task.due)});if(!g.closedAt&&g.kind!=="Trip")for(const o of g.plan?.obligations||[]){const next=nextInstallment(o);if(next&&dayDifference(today,next.due)<=7)items.push({type:"scheduled",title:o.title,days:dayDifference(today,next.due)})}return items;}
