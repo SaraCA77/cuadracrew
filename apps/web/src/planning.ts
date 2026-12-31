@@ -5,6 +5,8 @@ export type Task={id:string;title:string;due?:string;done:boolean};
 export type Plan={budget?:number;paymentDue?:string;proposals:Proposal[];tasks:Task[]};
 export const emptyPlan=():Plan=>({proposals:[],tasks:[]});
 export const groupStage=(g:Group,today:string)=>{
+ if(g.closedAt)return "closed";
+ if(g.trip?.mode==="quick")return "finished";
  if(g.kind==="Trip"&&(!g.trip?.startDate&&!g.expenses.length||g.trip?.startDate&&today<g.trip.startDate))return "planning";
  if(g.kind==="Trip"&&g.trip?.endDate&&today>g.trip.endDate)return "finished";
  return "active";
@@ -23,4 +25,4 @@ export function linkDetails(input:string){
 }
 export const totalCost=(p:Proposal)=>p.cost===null?null:p.cost+p.transportCost;
 export function rankProposals(items:Proposal[]){return [...items].sort((a,b)=>(a.cost===null?Infinity:(a.cost+a.transportCost)/a.people)-(b.cost===null?Infinity:(b.cost+b.transportCost)/b.people)||(a.distanceMinutes??Infinity)-(b.distanceMinutes??Infinity)||a.title.localeCompare(b.title))}
-export function reminders(g:Group,today:string){const items:{type:"trip"|"payment"|"task";title:string;days?:number;count?:number}[]=[];if(g.trip?.startDate){const days=dayDifference(today,g.trip.startDate);if(days>=0&&days<=30)items.push({type:"trip",title:g.name,days})}const transfers=simplify(g);if(transfers.length)items.push({type:"payment",title:g.name,count:transfers.length,days:g.plan?.paymentDue?dayDifference(today,g.plan.paymentDue):undefined});for(const task of g.plan?.tasks||[])if(!task.done&&task.due&&dayDifference(today,task.due)<=7)items.push({type:"task",title:task.title,days:dayDifference(today,task.due)});return items;}
+export function reminders(g:Group,today:string){const items:{type:"trip"|"payment"|"task";title:string;days?:number;count?:number}[]=[];if(!g.closedAt&&g.trip?.mode!=="quick"&&g.trip?.startDate){const days=dayDifference(today,g.trip.startDate);if(days>=0&&days<=30)items.push({type:"trip",title:g.name,days})}const transfers=simplify(g);if(transfers.length)items.push({type:"payment",title:g.name,count:transfers.length,days:g.plan?.paymentDue?dayDifference(today,g.plan.paymentDue):undefined});for(const task of g.closedAt||g.trip?.mode==="quick"?[]:g.plan?.tasks||[])if(!task.done&&task.due&&dayDifference(today,task.due)<=7)items.push({type:"task",title:task.title,days:dayDifference(today,task.due)});return items;}

@@ -1,0 +1,2 @@
+ALTER TABLE "User" ADD COLUMN "preferences" JSONB;
+ALTER TABLE "Crew" ADD COLUMN "closedAt" TIMESTAMP(3), ADD COLUMN "closedWithDebt" BOOLEAN NOT NULL DEFAULT false;

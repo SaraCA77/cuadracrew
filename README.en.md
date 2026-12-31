@@ -12,6 +12,13 @@ React/Vite/TypeScript on Vercel; NestJS on Vercel Functions (Railway-compatible)
 
 Trip groups support destination, dates, accommodation provider, property name and notes. Accommodation payments are recorded separately as expenses. Google sign-in uses an independent OAuth client and basic identity scopes only.
 
+## Group lifecycle and personal reporting
+
+- Trip planning or quick settlement mode; up to three pinned groups per account.
+- Read-only closed groups, with double confirmation for outstanding balances.
+- Monthly personal reports by currency: own share, advances, reimbursements and outstanding balance.
+- Public accommodation links with URL-derived details; no private reservation or live price retrieval.
+
 ## Collaborative planning
 Trip lifecycle and financial status are computed separately. Shared budgets, categorized link proposals, user-entered prices including transport, per-person comparison, location notes, tasks and in-app reminders. No scraping, live price or safety verification, bookings, push or email reminders. [Terms and privacy (Spanish)](https://cuadracrew.vercel.app/legal.html); versioned consent is recorded by the API.
 

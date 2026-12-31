@@ -25,6 +25,11 @@ CuadraCrew ayuda a cuadrar gastos de viajes, amigos, parejas y hogares: quién p
 - Edición y eliminación de gastos; búsqueda y paginación; resumen para compartir.
 - Demo sin cuenta con datos ficticios y cambios temporales; ES/EN, claro/oscuro y responsive.
 
+- Modo viaje completo o cuentas rápidas; grupos fijados (máximo tres por cuenta).
+- Cierre de grupos con historial de solo lectura y doble confirmación si quedan saldos.
+- Reporte personal mensual por moneda: parte propia, anticipos, devoluciones y saldo pendiente.
+- Enlaces públicos de alojamiento con datos disponibles en la URL; no se consultan reservas privadas ni precios en tiempo real.
+
 **Estado:** beta con demo y registro/login implementados. Google Identity Services usa el cliente web configurado; recuperación por Brevo, verificación integral, eliminación de cuenta están pendientes; términos y consentimiento versionado disponibles. No ingresar datos reales en la demo.
 
 ## Arquitectura
