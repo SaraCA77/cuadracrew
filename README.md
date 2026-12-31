@@ -25,7 +25,7 @@ CuadraCrew ayuda a cuadrar gastos de viajes, amigos, parejas y hogares: quién p
 - Edición y eliminación individual o múltiple de gastos y liquidaciones; selección de todos los registros del grupo, confirmación dentro de la interfaz, búsqueda, paginación y resumen para compartir. Al borrar gastos, se pueden eliminar también liquidaciones seleccionadas de forma explícita; no se infiere una relación individual entre gasto y pago.
 - Demo sin cuenta con datos ficticios y cambios temporales; ES/EN, claro/oscuro y responsive.
 
-- Modo viaje completo o cuentas rápidas; grupos fijados (máximo tres por cuenta).
+- Modo viaje completo o cuentas rápidas; grupos fijados (máximo tres por cuenta), directorio paginado (tres grupos no fijados por página en escritorio y dos en pantallas pequeñas), búsqueda, filtros y opción de ocultar la lista.
 - Cierre de grupos con historial de solo lectura y doble confirmación si quedan saldos.
 - Reporte personal mensual por moneda: parte propia, anticipos, devoluciones y saldo pendiente.
 - Enlaces públicos de alojamiento con datos disponibles en la URL; no se consultan reservas privadas ni precios en tiempo real.

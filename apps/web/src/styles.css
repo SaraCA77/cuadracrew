@@ -105,3 +105,18 @@
 .team-select>div{display:flex;gap:6px;flex-wrap:wrap}
 .team-select .team-selected{border-color:#15805d;color:#15805d;background:#d1fae5}
 .balance-row>div{min-width:0;overflow-wrap:anywhere}
+
+/* Keep the group directory bounded independently from the ledger below. */
+.directory-collapse{height:38px;gap:6px}
+.directory-page-label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.directory-page-label select{width:auto;min-height:34px;padding:4px 8px;font-size:12px}
+.directory-pager{border-top:1px solid var(--border);padding-top:12px;flex-wrap:wrap;gap:8px}
+.directory-info strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.directory-card{min-height:92px}
+@media(max-width:600px){
+ .directory-controls{grid-template-columns:1fr}
+ .directory-collapse{justify-self:stretch}
+ .directory-card{min-height:78px}
+ .directory-open{padding:10px}
+ .directory-pager>div{margin-left:auto}
+}

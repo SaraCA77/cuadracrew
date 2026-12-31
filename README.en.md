@@ -20,7 +20,7 @@ Create optional teams of two or more participants (couples, families or friends)
 
 ## Group lifecycle and personal reporting
 
-- Trip planning or quick settlement mode; up to three pinned groups per account.
+- Trip planning or quick settlement mode; up to three pinned groups per account, a paginated group directory (three unpinned groups per page on desktop and two on smaller screens), search, filters and a collapsible list.
 - Read-only closed groups, with double confirmation for outstanding balances.
 - Monthly personal reports by currency: own share, advances, reimbursements and outstanding balance.
 - Public accommodation links with URL-derived details; no private reservation or live price retrieval.
