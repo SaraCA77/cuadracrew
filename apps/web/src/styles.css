@@ -33,3 +33,57 @@
 .report-period{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.report-period label:first-child{min-width:145px}.report-period label:last-child{min-width:96px}.report-period select{width:100%}.activity-empty{text-align:center;padding:38px 16px}.activity-empty strong{font-size:15px;color:var(--text)}.activity-empty span{max-width:420px;line-height:1.5}@media(max-width:600px){.report-period{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.report-period label:first-child,.report-period label:last-child{min-width:0}}
 
 .group-delete-action{color:#dc2626!important}.group-delete-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.group-delete-counts>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px}.group-delete-check{display:flex;align-items:flex-start;gap:9px;margin:14px 0;font-weight:500;line-height:1.5}.group-delete-check input{width:18px;height:18px;flex:0 0 18px;margin:2px 0;accent-color:#15805d}.group-delete-name{display:grid;gap:6px;margin:12px 0}@media(max-width:480px){.group-delete-counts{grid-template-columns:1fr}}
+
+/* Group navigation and profile */
+.sidebar{gap:5px;padding-top:18px;padding-bottom:12px;overflow-y:auto}
+.sidebar>*{flex-shrink:0}
+.sidebar .brand{padding-bottom:12px}
+.sidebar .profile{margin-bottom:3px}
+.sidebar .nav-label{padding-top:9px;padding-bottom:3px}
+.sidebar .nav{min-height:37px;padding:8px 9px}
+.sidebar .group-nav{flex:1 1 auto;min-height:150px;max-height:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:3px}
+.nav-group-section+.nav-group-section{margin-top:9px}
+.nav-group-label{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);font-weight:700;padding:5px 9px}
+.nav-group-label:has(svg),.nav-pin{color:var(--green)}
+.group-nav .nav>span{flex:1}
+.group-nav .nav>svg{flex:none}
+.sidebar-bottom{gap:5px}
+.profile-link{width:100%;text-align:left;background:var(--surface);justify-content:flex-start;color:var(--text)}
+.profile-link>div{flex:1;min-width:0}.profile-link strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-link>svg{flex:none;color:var(--green)}
+.profile-link:hover,.profile-link.selected{border-color:var(--green);background:var(--soft)}
+.profile-avatar{cursor:pointer;border:1px solid transparent}.profile-avatar:hover,.profile-avatar:focus-visible{border-color:var(--green)}
+.directory{margin-bottom:24px;padding:19px}
+.directory-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.directory-head h3{margin:0 0 5px}.directory-head small{color:var(--muted)}
+.directory-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.directory-controls .search{min-width:190px;max-width:250px}
+.directory-filter{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+.directory-filter select{width:auto;min-height:38px}
+.directory-section-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--green);margin:15px 0 8px}
+.directory-section-label small{color:var(--muted)}
+.directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}
+.directory-card{display:flex;align-items:center;position:relative;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.directory-card.chosen{border-color:var(--green);box-shadow:0 0 0 1px var(--green);background:var(--soft)}
+.directory-card.is-pinned{border-top:3px solid var(--green)}
+.directory-open{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:10px;min-width:0;flex:1;padding:13px;color:inherit}
+.directory-info{flex:1;min-width:0}.directory-info strong{display:block;overflow-wrap:anywhere;font-size:14px}
+.directory-info small{display:block;font-size:12px;margin:4px 0}
+.directory-open>svg{flex:none;color:var(--muted)}
+.directory-pin{flex:none;align-self:flex-start;margin:9px 8px 0 0;padding:6px;border-radius:7px;color:var(--muted)}
+.directory-pin.on{color:var(--green);background:var(--soft)}
+.directory-pin:hover:not(:disabled){background:var(--soft);color:var(--green)}
+.pin-label{display:inline-flex;align-items:center;gap:3px;color:var(--green);font-size:10px;font-weight:700}
+.directory-pager{margin-top:10px}
+.profile-panel,.profile-danger{max-width:850px;margin-bottom:18px}
+.profile-hero{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.profile-large{width:64px;height:64px;font-size:22px}
+.profile-hero h2{margin:0 0 5px}.profile-hero p{margin:0;color:var(--muted)}
+.profile-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:23px 0 6px}
+.profile-details>div{display:flex;gap:11px;align-items:center;min-width:0}.profile-details svg{flex:none;color:var(--green)}
+.profile-details small,.profile-details strong{display:block;overflow-wrap:anywhere}.profile-details small{margin-bottom:5px;color:var(--muted)}
+.profile-danger{border-color:#d99999}.profile-danger h3{color:#ba3535}.profile-danger p{line-height:1.55;max-width:720px}.profile-danger button{margin-top:8px}.profile-danger>small{display:block;margin-top:8px}
+@media(max-width:600px){.directory{padding:14px}.directory-controls{width:100%;display:grid;grid-template-columns:1fr}.directory-controls .search{max-width:none;min-width:0;width:100%}.directory-filter{justify-content:space-between}.directory-filter select{flex:1}.directory-grid{grid-template-columns:1fr}.profile-details{grid-template-columns:1fr}.sidebar .group-nav{min-height:120px}}
+@media(min-width:1351px){.directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:601px) and (max-width:1350px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:780px){.sidebar{gap:3px}.sidebar .brand{padding-bottom:5px}.sidebar .profile{padding:8px}.sidebar .nav{padding:7px 8px;min-height:34px}.sidebar-bottom{gap:3px}.sidebar .group-nav{min-height:175px}}

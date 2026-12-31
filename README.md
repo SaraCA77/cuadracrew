@@ -30,7 +30,7 @@ CuadraCrew ayuda a cuadrar gastos de viajes, amigos, parejas y hogares: quién p
 - Reporte personal mensual por moneda: parte propia, anticipos, devoluciones y saldo pendiente.
 - Enlaces públicos de alojamiento con datos disponibles en la URL; no se consultan reservas privadas ni precios en tiempo real.
 
-**Estado:** beta con demo y registro/login implementados. Google Identity Services usa el cliente web configurado; recuperación por Brevo, verificación integral, eliminación de cuenta están pendientes; términos y consentimiento versionado disponibles. No ingresar datos reales en la demo.
+**Estado:** beta con demo y registro/login implementados. Google Identity Services usa el cliente web configurado; recuperación por Brevo, verificación integral están pendientes; términos y consentimiento versionado disponibles. No ingresar datos reales en la demo.
 
 ## Arquitectura
 
@@ -64,3 +64,6 @@ Los grupos de viaje admiten destino, fechas, alojamiento (Airbnb, Booking.com, h
 
 ### Importación de propuestas y vistas previas
 Pega una URL para detectar plataforma, fechas, huéspedes y nombre sugerido desde rutas compatibles. No se consulta ni scrapea la página. Los anfitriones pueden proporcionar el código oficial de inserción de Airbnb: se admite el dominio colombiano y el internacional; solo se acepta el identificador coincidente, se sugieren los datos visibles del código (nombre, ciudad, calificación y capacidad descrita) y la vista se carga bajo demanda en un iframe aislado. No se ejecuta el HTML pegado. El OCR local (Tesseract ES/EN, modelos alojados con la web) y el texto pegado sugieren datos revisables, sin guardar las capturas ni convertir monedas. Se admite una miniatura de foto autorizada (hasta 5 por grupo), no la imagen original; el usuario debe confirmar permiso. Si no hay un total explícito en la moneda del grupo, guarda la propuesta con precio por confirmar y edítala más tarde. Los precios pendientes no participan en el comparador ni en la suma estimada. La vista oficial puede mostrar información del proveedor, pero no se extrae automáticamente el precio en vivo. Open Graph genérico y APIs de precios/fotos requieren autorización y siguen pendientes.
+
+### Perfil y eliminación de cuenta
+Acceso desde el nombre o las iniciales. La fecha de creación proviene de PostgreSQL. El usuario autenticado puede eliminar su cuenta con doble confirmación, correo y contraseña actual (o inicio reciente con Google). La operación borra la cuenta, sus grupos propios, accesos, preferencias y concesiones de login; conserva los registros de grupos de otros propietarios y las copias de seguridad según la retención del proveedor. Los tokens de una cuenta eliminada dejan de autorizar solicitudes. La eliminación en una base real debe verificarse con una cuenta desechable antes de ampliar la beta.
