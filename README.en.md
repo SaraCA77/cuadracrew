@@ -28,3 +28,5 @@ Proposal import detects provider, dates, guests and URL-derived title suggestion
 
 ## Profile and account deletion
 Open the profile from the sidebar name or header avatar. Account creation date comes from PostgreSQL. Permanent deletion requires two confirmations, email and current password (or recent Google sign-in). Deletes the account, owned groups, membership access, preferences and login grants; records in other owners’ groups and provider-retained backups may remain. Deleted-account tokens no longer authorize API requests. Test against a disposable real account before expanding the beta.
+
+Password-authenticated accounts can change their password from the profile using the current password and confirmation of the new one (at least 10 characters). Old sessions are invalidated using a version derived from the password hash. Google users manage their credentials with Google. This update also invalidates legacy password-account tokens without the version.

@@ -67,3 +67,5 @@ Pega una URL para detectar plataforma, fechas, huéspedes y nombre sugerido desd
 
 ### Perfil y eliminación de cuenta
 Acceso desde el nombre o las iniciales. La fecha de creación proviene de PostgreSQL. El usuario autenticado puede eliminar su cuenta con doble confirmación, correo y contraseña actual (o inicio reciente con Google). La operación borra la cuenta, sus grupos propios, accesos, preferencias y concesiones de login; conserva los registros de grupos de otros propietarios y las copias de seguridad según la retención del proveedor. Los tokens de una cuenta eliminada dejan de autorizar solicitudes. La eliminación en una base real debe verificarse con una cuenta desechable antes de ampliar la beta.
+
+El perfil de las cuentas con contraseña permite cambiarla verificando la actual y confirmando la nueva (mínimo 10 caracteres). Al cambiarla se invalidan las sesiones anteriores mediante una versión derivada del hash; los usuarios de Google gestionan sus credenciales con Google. Esta actualización invalida también los tokens antiguos de cuentas con contraseña que no incluían la versión.
