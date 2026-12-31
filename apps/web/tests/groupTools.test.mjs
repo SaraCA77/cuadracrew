@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {monthlyReport,sortGroups,lodgingLink,groupLodging,resolveOwnMember,reportScope} from "../src/groupTools.ts";
+import {monthlyReport,sortGroups,lodgingLink,groupLodging,resolveOwnMember,reportScope,reportYears} from "../src/groupTools.ts";
 import {groupStage,reminders} from "../src/planning.ts";
 const g={id:"g",name:"Trip",kind:"Trip",currency:"COP",revision:0,createdAt:"2026-11-01",members:[{id:"a",name:"A"},{id:"b",name:"B"}],expenses:[{payerId:"a",minor:100,shares:[{memberId:"a",minor:40},{memberId:"b",minor:60}],date:"2026-11-10"}],settlements:[{from:"b",to:"a",minor:60,date:"2026-12-01"}]};
 const prefs={pinned:[],memberByGroup:{g:"a"}};
@@ -27,4 +27,10 @@ test("automatic identity needs a saved match, a unique exact name or a unique fi
  assert.equal(resolveOwnMember(group,prefs,"Different name").id,"a");
  assert.equal(resolveOwnMember({...g,members:[{id:"a",name:"Sara y Mike"}]},{pinned:[],memberByGroup:{}},"Sara Camacho"),undefined);
  assert.equal(reportScope([group],{pinned:[],memberByGroup:{}},"Sara Camacho","","").missing.length,1);
+});
+
+test("report year filter includes current year, old and future transaction years",()=>{
+ const old={...g,expenses:[{...g.expenses[0],date:"2018-01-01"}],settlements:[{...g.settlements[0],date:"2028-01-01"}]};
+ assert.deepEqual(reportYears([old],"2026-12-30","2024"),["2028","2026","2025","2024","2023","2022","2021","2018"]);
+ assert.equal(reportYears([],"2027-01-01","2027")[0],"2027");
 });

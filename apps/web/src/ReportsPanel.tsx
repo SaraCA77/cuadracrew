@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {Wallet,ArrowUpRight,ArrowDownLeft,Clock,Lightbulb} from "lucide-react";
 import type {Group} from "./ledger";
-import {monthlyReport,reportScope,type Preferences} from "./groupTools";
+import {monthlyReport,reportScope,reportYears,type Preferences} from "./groupTools";
 export function ReportsPanel({groups,prefs,save,es,money,today,busy,accountName}:{groups:Group[];prefs:Preferences;save:(p:Preferences)=>void;es:boolean;money:(n:number,c:string)=>string;today:string;busy:boolean;accountName:string}){
  const t=(a:string,b:string)=>es?a:b,[month,setMonth]=useState(today.slice(0,7));
  const [groupId,setGroupId]=useState(""),[participantId,setParticipantId]=useState("");
@@ -9,8 +9,11 @@ export function ReportsPanel({groups,prefs,save,es,money,today,busy,accountName}
  const other=!!scope.group&&!!scope.participant&&scope.participant.id!==scope.own?.id;
  const report=monthlyReport(scope.groups,scope.prefs,month),months=Array.from({length:6},(_,i)=>{const [y,m]=month.split("-").map(Number);return new Date(Date.UTC(y,m-1-i,1)).toISOString().slice(0,7)});
  const {group,participant,missing}=scope;
+ const [year,monthNumber]=month.split("-");
+ const years=reportYears(groups,today,year);
+ const monthFormatter=new Intl.DateTimeFormat(es?"es-CO":"en-US",{month:"long",timeZone:"UTC"});
  const selectGroup=(id:string)=>{setGroupId(id);setParticipantId("")};
- return <><div className="intro"><div><h1>{t("Mis gastos","My spending")}</h1><p>{t("Tu parte real, anticipos y dinero recuperado.","Your actual share, advances and recovered money.")}</p></div><label>{t("Mes","Month")}<input type="month" value={month} onChange={e=>{if(e.target.value)setMonth(e.target.value)}}/></label></div>
+ return <><div className="intro"><div><h1>{t("Mis gastos","My spending")}</h1><p>{t("Tu parte real, anticipos y dinero recuperado.","Your actual share, advances and recovered money.")}</p></div><div className="report-period"><label>{t("Mes","Month")}<select value={monthNumber} onChange={e=>setMonth(year+"-"+e.target.value)}>{Array.from({length:12},(_,i)=>{const number=String(i+1).padStart(2,"0");return <option key={number} value={number}>{monthFormatter.format(new Date(Date.UTC(2020,i,1)))}</option>})}</select></label><label>{t("Año","Year")}<select value={year} onChange={e=>setMonth(e.target.value+"-"+monthNumber)}>{years.map(y=><option key={y} value={y}>{y}</option>)}</select></label></div></div>
  <section className="panel report-panel">
  <div className="report-filters">
  <label>{t("Cuenta","Account")}<select value={group?.id||""} onChange={e=>selectGroup(e.target.value)}><option value="">{t("Todas las cuentas","All accounts")}</option>{groups.map(g=><option key={g.id} value={g.id}>{g.name}</option>)}</select></label>

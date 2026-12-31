@@ -40,3 +40,11 @@ export function monthlyReport(groups:Group[],prefs:Preferences,month:string){
 }
 
 export function groupLodging(g:Group){const direct=tripLodging(g.trip);if(direct)return direct;const selected=g.plan?.proposals.filter(x=>x.kind==="Stay"&&x.selected)||[];return selected.length===1?lodgingLink(selected[0].url):undefined}
+
+export function reportYears(groups:Group[],today:string,selectedYear:string){
+ const current=Number(today.slice(0,4));
+ const years=new Set(Array.from({length:6},(_,i)=>String(current-i)));
+ years.add(selectedYear);
+ for(const g of groups)for(const row of [...g.expenses,...g.settlements]){const year=row.date.slice(0,4);if(/^\d{4}$/.test(year))years.add(year)}
+ return [...years].sort((a,b)=>Number(b)-Number(a));
+}
