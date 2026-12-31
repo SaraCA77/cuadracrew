@@ -17,9 +17,9 @@ CuadraCrew ayuda a cuadrar gastos de viajes, amigos, parejas y hogares: quién p
 ## MVP
 
 - Grupos por tipo y una moneda por grupo (COP, USD, EUR, MXN, CLP, PEN o BRL).
-- Participantes con alias (una pareja puede registrarse como una única persona si comparte sus finanzas).
+- Participantes individuales o equipos de pago (parejas, familias y amigos), con un responsable por equipo. Los gastos conservan el reparto individual y las liquidaciones consolidan los saldos; el propietario configura los equipos antes de registrar pagos conjuntos.
 - Gastos con pagador, categoría, fecha y participantes seleccionados.
-- Reparto en partes iguales, montos exactos o proporciones; redondeo determinista en unidades monetarias enteras.
+- Reparto en partes iguales por persona o por equipo, montos exactos o proporciones; redondeo determinista en unidades monetarias enteras.
 - Balances netos y sugerencia de liquidaciones que reduce transferencias innecesarias.
 - Registro y reversión de pagos ya realizados, incluidos abonos parciales.
 - Edición y eliminación individual o múltiple de gastos y liquidaciones; selección de todos los registros del grupo, confirmación dentro de la interfaz, búsqueda, paginación y resumen para compartir. Al borrar gastos, se pueden eliminar también liquidaciones seleccionadas de forma explícita; no se infiere una relación individual entre gasto y pago.

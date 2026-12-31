@@ -14,6 +14,10 @@ Trip groups support destination, dates, accommodation provider, property name an
 
 - Bulk selection and deletion of expenses or settlements, with in-app confirmation and balance recalculation. When deleting expenses, users may also explicitly select settlement records to remove; payments are not assumed to belong to individual expenses.
 
+## Payment teams
+
+Create optional teams of two or more participants (couples, families or friends) and designate one payment representative. Expenses can be split equally per person or per team; individual allocations and actual transfers are retained. Settlement suggestions consolidate team balances. The owner manages teams before combined settlements are recorded. Reports remain individual and may reflect internal team balances.
+
 ## Group lifecycle and personal reporting
 
 - Trip planning or quick settlement mode; up to three pinned groups per account.
