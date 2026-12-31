@@ -12,7 +12,7 @@ React/Vite/TypeScript on Vercel; NestJS on Vercel Functions (Railway-compatible)
 
 Trip groups support destination, dates, accommodation provider, property name and notes. Accommodation payments are recorded separately as expenses. Google sign-in uses an independent OAuth client and basic identity scopes only.
 
-- Bulk selection and deletion of expenses or settlements, with in-app confirmation and balance recalculation.
+- Bulk selection and deletion of expenses or settlements, with in-app confirmation and balance recalculation. When deleting expenses, users may also explicitly select settlement records to remove; payments are not assumed to belong to individual expenses.
 
 ## Group lifecycle and personal reporting
 
