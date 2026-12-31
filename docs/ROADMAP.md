@@ -1,13 +1,21 @@
-# Roadmap
+# Roadmap — CuadraCrew
 
-## Primera fase
-Demo visual, grupos, participantes, gastos, repartos, saldos, liquidaciones parciales, historial, búsqueda, paginación, resumen compartible y traducción.
+## Disponible en beta
 
-## Siguiente fase
-Backend y Neon aislado en Vercel Functions; verificar persistencia, concurrencia y reglas de acceso; perfil, eliminación de cuenta, revocación de miembros y códigos; Google OAuth, bienvenida y recuperación Brevo, consentimiento y términos propios de CuadraCrew (implementados).
+- Demo ficticia, grupos, participantes, equipos de pago, gastos, repartos, balances y liquidaciones parciales.
+- Directorio con búsqueda, filtros, paginación, fijados, lista plegable; cierre/reapertura y eliminación confirmada de grupos.
+- Reportes personales, actividad y resumen compartible; temas claro/oscuro e interfaz ES/EN.
+- API NestJS en Vercel Functions y PostgreSQL aislado en Neon; autenticar por correo/contraseña o Google, perfil, cambio de contraseña y eliminación de cuenta, consentimiento legal versionado.
+- Viajes: presupuesto, propuestas con enlace y costos informados, estado de viaje/saldo, checklist, recordatorios en app, enlace público de alojamiento y OCR local de propuestas.
+- Hogar, pareja, amigos y otros: planes de pagos, cuotas y abonos a capital informados.
 
-## Evolución
-Fotos de recibos con OCR local, división porcentual, exportación CSV/PDF, historial y auditoría detallados, varios pagadores por gasto, liquidación por moneda y conversiones explícitas, recordatorios opt-in y mejor experiencia de colaboración.
+## Próximas mejoras
 
-## Planificación de viajes
-Implementados presupuesto, propuestas con enlace y costo informado, estado de viaje/saldo, checklist y recordatorios en la app. Próximos: votaciones, responsables de tareas, notificaciones opcionales por correo, fuentes autorizadas de vuelos/alojamiento y distancias verificables, sin afirmar seguridad por zona.
+- Verificación de correo local; recuperación de contraseña y bienvenida vía Brevo (pendientes).
+- Pruebas de integración y seguridad con cuentas desechables, autorización, persistencia y conflictos de edición; revocación individual de integrantes e invitaciones.
+- Paginación de API para más de 100 grupos, auditoría detallada, exportaciones CSV/PDF.
+- Votaciones, responsables de tareas, notificaciones opt-in por correo o push.
+- OCR de recibos de gastos, varios pagadores por gasto, conversiones explícitas de moneda.
+- Fuentes autorizadas para precios de vuelos/alojamiento y distancias verificables, sin afirmar seguridad por zona ni realizar scraping.
+
+Consultar el [README principal](../README.md) para arquitectura, configuración y límites de la beta.

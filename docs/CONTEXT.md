@@ -20,3 +20,14 @@ Plan JSON opcional por grupo; almacena presupuesto, opciones, fecha límite y ch
 URL-derived metadata only, no network lookup or scraping. Local Tesseract ES/EN OCR uses build-time language assets and lazy loading. Only explicit group-currency totals are suggested, not nightly rates. Optional authorized JPEG thumbnail capped at 9,000 characters and five per group; no original image/OCR screenshot persists. Matching Airbnb host-issued embed ID is stored, arbitrary HTML is never executed; third-party view loads only on explicit action in a sandbox frame. Live prices, generic Open Graph and authorized travel APIs remain pending.
 
 - Fix: accept matching Airbnb .com.co embed codes, preserve full string IDs, parse visible listing details and use the original public search parameters in the official preview. Proposals support nullable costs and editing; pending costs are excluded from estimates and rankings. No live price extraction.
+
+## Estado vigente — 2026-12-31
+
+Producción: https://cuadracrew.vercel.app/ y API https://cuadracrew-api.vercel.app/api. Tanto web como API están en Vercel, PostgreSQL en Neon; Railway es una alternativa compatible, no el backend actual. El README en español y su versión inglesa son la referencia vigente; los bloques anteriores son contexto histórico.
+
+- Perfil y cambio de contraseña local, eliminación de cuenta y grupos (confirmaciones y limpieza de preferencias) implementados; pruebas integrales de integración pendientes.
+- Equipos de pago opcionales (2+ participantes, responsable), división igual por persona o equipo, sugerencias de transferencias consolidadas; equipo fijo mientras existan liquidaciones conjuntas. Reportes individuales conservados.
+- Directorio con tres fijados, 3 no fijados por página en pantalla ancha y 2 en pantallas menores, búsqueda y filtros, opción plegable. API lista hasta 100 grupos.
+- Plan de pagos único, mensual o crédito para grupos no-viaje; pagos y abonos a capital informados, sin cálculos bancarios automáticos.
+- Demo: Elena, Mateo, Lucía y Tomás, datos ficticios. No cambiar identidad de autora. No se persisten cambios.
+- Brevo (bienvenida y recuperación), verificación de correo, notificaciones externas y precios en vivo siguen pendientes. No incluir credenciales en documentación ni cargar datos de usuarios en demo. Ver ROADMAP.md.
